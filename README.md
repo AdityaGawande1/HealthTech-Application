@@ -67,6 +67,8 @@ The platform combines **doctor discovery, appointment management, patient monito
 * Audit log
 * Platform-level administration
 
+By observing more future trends we can add that also into this and make all required adjustment of this project by just analyzing this file  
+
 ---
 
 ## Healthcare Monitoring
