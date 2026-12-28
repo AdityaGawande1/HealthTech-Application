@@ -1,563 +1,393 @@
-# HealthTECH Application
+FixIt --- Smart Complaint & Maintenance Management System
+Report it. Track it. Fix it.
 
-** HealthTECH** is a full-stack healthcare management platform designed to connect **patients, doctors, and administrators** through dedicated role-based workspaces.
+FixIt is a MERN-stack application for organising maintenance requests
+through a structured workflow connecting residents or users,
+administrators, and technicians. It brings complaint reporting,
+assignment, progress tracking, and resolution coordination into one
+application.
+Project status: Academic / portfolio project. Feature availability
+should be verified against the current running application before
+being described as production-ready.
 
-The platform combines **doctor discovery, appointment management, patient monitoring, biomarker trends, prescriptions, medical reports, notifications, reviews, favorites, and administrative controls** into a single web application.
+Overview
+Maintenance issues are often reported through calls, messages, or
+informal conversations. Without a central system, it can be difficult to
+know whether a request was received, who is responsible for it, and
+whether the issue has been resolved.
 
+FixIt provides a central place to:
+- Record maintenance requests with relevant details.
+- Give users visibility into complaint progress.
+- Help administrators review requests and coordinate technicians.
+- Help technicians manage assigned work.
+- Keep complaint information in a central database.
+Core Features
+User Portal
+- User registration and sign-in.
+- Submit maintenance complaints with a title, description, category,
+  and location.
+- View submitted complaints and their current status.
+- Track complaint progress.
+- Rate a resolved service request where the rating workflow is
+  enabled.
+Administrator Dashboard
+- Dedicated administrator workspace.
+- Review and manage complaints.
+- Assign work to technicians.
+- Update complaint status and coordinate request handling.
+- View complaint and technician information.
+Technician Dashboard
+- Dedicated technician workspace.
+- View work assigned to the signed-in technician.
+- Update complaint progress.
+- Add repair notes and completion information where supported.
+Help and Assistance
+- Help area for common maintenance questions and complaint-related
+  guidance.
+- AI responses depend on the configured provider and environment.
+  Availability should be checked in the running application.
+Application Workflows
+User workflow
 
----
+Register / Sign in → Create complaint → View complaint in dashboard →
+Track progress → Rate after resolution, if enabled.
 
-## Features
+Administrator workflow
 
-### Patient Portal
+Sign in → Review incoming complaints → Assign a technician → Manage
+status → Monitor resolution.
 
-* Secure patient registration and login
-* Doctor discovery and search
-* Doctor profiles with:
+Technician workflow
 
-  * Specialization
-  * Qualifications
-  * Experience
-  * Consultation fee
-  * Location
-  * Availability
-  * Ratings and reviews
-* Appointment booking
-* Appointment cancellation and rescheduling
-* Doctor favorites
-* Patient profile management
-* Medical history
-* Test and biomarker history
-* Biomarker trend visualization
-* Prescription viewing
-* Published medical reports
-* PDF report download
-* Notifications
-* Doctor reviews and ratings
-
-### Doctor Workspace
-
-* Secure doctor authentication
-* Admin approval before account access
-* Doctor profile management
-* Specialization and qualification information
-* Consultation fee and location
-* Weekly availability management
-* Appointment management
-* Assigned patient management
-* Patient medical history
-* Biomarker/test result entry
-* Test history and trends
-* Prescription creation
-* Medical report creation
-* Report draft and publication workflow
-* Patient-specific clinical records
-
-### Admin Workspace
-
-* System dashboard
-* User management
-* Patient management
-* Doctor management
-* Doctor account creation
-* Doctor approval/rejection
-* User activation/deactivation
-* Appointment management
-* Department management
-* Audit log
-* Platform-level administration
-
-By observing more future trends we can add that also into this and make all required adjustment of this project by just analyzing this file  
-
----
-
-## Healthcare Monitoring
-
-The platform supports longitudinal monitoring of patient biomarkers such as:
-
-* HbA1c
-* Fasting Glucose
-* Systolic Blood Pressure
-* Diastolic Blood Pressure
-* Total Cholesterol
-* LDL
-* HDL
-* Hemoglobin
-* Creatinine
-* TSH
-* Vitamin D
-* Other custom biomarkers
-
-Patients and authorized doctors can view historical results and visualize changes through interactive charts.
-
----
-
-## Appointment System
-
-The appointment system includes:
-
-* Doctor availability
-* 30-minute appointment slots
-* Slot generation based on doctor schedules
-* Appointment booking
-* Appointment confirmation
-* Cancellation
-* Rescheduling
-* Completed appointments
-* Appointment status tracking
-* Conflict prevention
-* Reusable cancelled slots
-* Doctor/patient notifications
-
-Appointment access and modification are controlled by the user's role and relationship to the appointment.
-
----
-
-## Reports & Prescriptions
-
-Doctors can create clinical records for their assigned patients.
-
-### Prescriptions
-
-* Medicine details
-* Dosage
-* Frequency
-* Duration
-* Instructions
-* Doctor and patient association
-
-### Medical Reports
-
-* Report title
-* Summary
-* Clinical content
-* Doctor notes
-* Draft status
-* Publication workflow
-* Publication timestamp
-* PDF generation
-
-Patients can access reports that have been published for them.
-
----
-
-## Authentication & Security
-
-The backend implements multiple security layers:
-
-* JWT authentication
-* Role-based authorization
-* bcrypt password hashing
-* Server-side permission checks
-* Zod request validation
-* Authentication rate limiting
-* Helmet security headers
-* CORS configuration
-* Audit logging
-* Protected API routes
-* Patient/doctor relationship checks
-* Appointment ownership checks
-
-Medical data access is enforced by the backend rather than relying only on frontend navigation.
-
----
-
-## Technology Stack
-
-### Frontend
-
-* React 18
-* Vite
-* React Router
-* Tailwind CSS
-* Axios
-* Recharts
-* Framer Motion
-* React Hook Form
-* Zod
-* React Hot Toast
-* Lucide React
-* Socket.IO Client
-
-### Backend
-
-* Node.js
-* Express.js
-* Prisma ORM
-* SQLite
-* JWT
-* bcrypt
-* Zod
-* Socket.IO
-* PDFKit
-* Swagger / OpenAPI
-* Helmet
-* Express Rate Limit
-* Node Cron
-
----
-
-## Architecture
-
-```text
-                    HealthTECH
-                         │
-              ┌──────────┴──────────┐
-              │                     │
-         React Frontend        REST API
-              │                     │
-       React Router          Express.js Backend
-              │                     │
-       Axios / Socket.IO       Middleware
-                                    │
-                     ┌──────────────┼──────────────┐
-                     │              │              │
-                 JWT Auth       Validation      RBAC
-                     │              │              │
-                     └──────────────┼──────────────┘
-                                    │
-                               Prisma ORM
-                                    │
-                               SQLite DB
-                                    │
-              ┌─────────────────────┼──────────────────┐
-              │                     │                  │
-          Patients               Doctors            Admin
-              │                     │                  │
-        Tests / Reports       Appointments       Users / Audit
-        Prescriptions         Availability       Departments
-```
-
----
-
-## Project Structure
-
-```text
-HealthTECH/
-│
-├── frontend/
+Sign in → View assigned work → Update progress → Add repair notes →
+Complete the task.
+Technology Stack
+  Layer               Technology             Purpose
+  Frontend            React                  User interface
+Build tooling       Vite                   Development and build
+Routing             React Router           Client-side navigation
+HTTP client         Axios                  Frontend-to-backend API communication
+Backend runtime     Node.js                Server-side JavaScript
+API framework       Express.js             REST API
+Database            MongoDB                Persistent data storage
+ODM                 Mongoose               Schemas and database operations
+Authentication      JSON Web Token (JWT)   Authenticated requests
+Password security   bcryptjs               Password hashing
+Configuration       dotenv                 Environment variables
+Architecture
+The React client communicates with the Express API over HTTP. The API
+handles requests, applies authentication and role checks, interacts with
+MongoDB through Mongoose, and returns JSON responses.
+┌──────────────────────────────────────────────────┐
+│                  React Frontend                  │
+│       User Dashboard | Admin | Technician        │
+│              React Router + Axios                │
+└────────────────────────┬─────────────────────────┘
+                         │ HTTP / JSON
+                         ▼
+┌──────────────────────────────────────────────────┐
+│               Node.js + Express API              │
+│       Routes → Authentication → Role Checks      │
+│                 Application Logic                │
+└────────────────────────┬─────────────────────────┘
+                         │ Mongoose
+                         ▼
+┌──────────────────────────────────────────────────┐
+│                     MongoDB                      │
+│                Users / Complaints                │
+└──────────────────────────────────────────────────┘
+- Frontend: Renders pages, manages navigation, and calls backend
+  endpoints.
+- Backend: Exposes API routes, validates requests, and coordinates
+  application logic.
+- Authentication middleware: Verifies JWT-protected requests.
+- Role checks: Restrict role-specific operations.
+- Models: Define and manage MongoDB documents.
+Project Structure
+The following is a high-level structure. Refer to the repository for the
+exact current file list.
+FixIt/
+├── client/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── pages/
-│   │   ├── portal/
-│   │   ├── context/
-│   │   ├── api/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
-├── backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── modules/
-│   │   │   ├── patients/
-│   │   │   ├── tests/
-│   │   │   └── platform.js
-│   │   ├── routes/
-│   │   ├── utils/
-│   │   ├── validators/
-│   │   ├── app.js
-│   │   └── server.js
-│   │
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   ├── schema.prisma
-│   │   ├── seed.js
-│   │   └── dev.db
-│   │
-│   ├── API.md
+│   │   ├── services/
+│   │   └── ...
 │   └── package.json
-│
-├── start-backend.cmd
-├── start-frontend.cmd
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   │   ├── User.js
+│   │   └── Complaint.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── complaintRoutes.js
+│   │   ├── adminRoutes.js
+│   │   ├── technicianRoutes.js
+│   │   └── ...
+│   ├── server.js
+│   └── package.json
+├── .gitignore
 └── README.md
-```
-
----
-
-## Database Design
-
-The application uses **Prisma ORM with SQLite** and a relational schema containing:
-
-```text
-User
-Patient
-Doctor
-Department
-DoctorAvailability
-Appointment
-Biomarker
-TestResult
-MedicalHistory
-Prescription
-Report
-Review
-FavoriteDoctor
-Notification
-AuditLog
-```
-
-The database includes:
-
-* Foreign-key relationships
-* Cascading relations
-* Unique constraints
-* Indexed queries
-* Doctor license uniqueness
-* Appointment relationships
-* Patient-doctor relationships
-* Notification tracking
-* Audit history
-
-The schema is managed through versioned Prisma migrations.
-
----
-
-## API
-
-The frontend communicates with the backend through REST APIs under:
-
-```text
-/api
-```
-
-Major API modules include:
-
-```text
-Authentication
-Profiles
-Dashboards
-Doctors
-Doctor Availability
-Appointments
-Patient Records
-Biomarker Results
-Prescriptions
-Medical Reports
-PDF Reports
-Notifications
-Favorites
-Reviews
-Admin Users
-Admin Doctors
-Departments
-Audit Logs
-```
-
-Interactive API documentation is available through Swagger/OpenAPI.
-
-```text
-http://localhost:3001/api-docs
-```
-
----
-
-## Demo Data
-
-The project includes a database seed containing fictional demonstration data.
-
-The seed includes:
-
-* 1 administrator
-* 8 doctors
-* 10 patients
-* Multiple departments
-* Doctor availability
-* Appointments
-* Biomarker definitions
-* Historical test results
-* Prescriptions
-* Medical reports
-* Reviews
-* Favorite doctors
-* Notifications
-* Audit events
-
-### Demo Login
-
-| Role    | Email                | Password      |
-| ------- | -------------------- | ------------- |
-| Admin   | `admin@mrx.local`    | `MrxDemo123!` |
-| Doctor  | `doctor1@mrx.local`  | `MrxDemo123!` |
-| Patient | `patient1@mrx.local` | `MrxDemo123!` |
-
-Additional seeded doctor and patient accounts are available using the same demo password.
-
-> The seed database contains fictional data only.
-
----
-
-## Installation
-
-### Requirements
-
-* Node.js 20.19+ or 22.12+
-* npm
-
-### Backend
-
-```powershell
-cd backend
-npm.cmd install
-Copy-Item .env.example .env
-```
-
-Configure a secure JWT secret inside:
-
-```text
-backend/.env
-```
-
-Then run:
-
-```powershell
-npx.cmd prisma migrate deploy
-npx.cmd prisma generate
-npm.cmd run db:seed
-```
-
-### Frontend
-
-Open another terminal:
-
-```powershell
-cd frontend
-npm.cmd install
-```
-
----
-
-## Run the Application
-
-From the project root, start the backend:
-
-```powershell
-.\start-backend.cmd
-```
-
-Start the frontend in another terminal:
-
-```powershell
-.\start-frontend.cmd
-```
-
-Then open:
-
-```text
-http://localhost:5173
-```
-
-### Backend
-
-```text
-http://localhost:3001
-```
-
-### API Health
-
-```text
-http://localhost:3001/api/health
-```
-
-### API Documentation
-
-```text
-http://localhost:3001/api-docs
-```
-
----
-
-## Database Commands
-
-```powershell
-cd backend
-
-npx.cmd prisma migrate status
-npx.cmd prisma studio
-```
-
-To recreate the demo database:
-
-```powershell
-npm.cmd run db:seed
-```
-
-> **Warning:** The seed script clears existing development data before recreating the demo dataset. Do not use it against a database containing information you need to keep.
-
----
-
-## Build & Verification
-
-### Frontend Build
-
-```powershell
-cd frontend
-npm.cmd run build
-```
-
-### Backend Validation
-
-```powershell
-cd backend
-npx.cmd prisma validate
-npx.cmd prisma migrate status
-```
-
----
-
-## Key Engineering Highlights
-
-* Multi-role healthcare architecture
-* RESTful API design
-* Relational database modeling
-* JWT authentication
-* Role-based access control
-* Server-side authorization
-* Doctor approval workflow
-* Appointment scheduling engine
-* Availability and slot conflict handling
-* Biomarker time-series visualization
-* Prescription management
-* Medical report generation
-* PDF generation
-* Real-time communication infrastructure
-* Input validation
-* Rate limiting
-* Security middleware
-* Audit logging
-* Prisma migrations
-* Seeded demo environment
-* Swagger/OpenAPI documentation
-* Modular backend architecture
-
----
-
-## Future Improvements
-
-* Secure email-based password recovery
-* Email/SMS appointment reminders
-* HTTP-only cookie authentication
-* Refresh-token management
-* Advanced pagination and filtering
-* External calendar integration
-* Cloud deployment
-* Secure medical document storage
-* Automated testing
-* Production monitoring
-* Comprehensive security and privacy review
-
----
-
-## Disclaimer
-
- HealthTECH is a **demonstration healthcare platform** developed for educational and software-development purposes.
-
-It uses fictional/demo data and does not provide medical diagnosis or emergency medical services.
-
----
-
-## Built With
-
-**React • Node.js • Express.js • Prisma • SQLite • Tailwind CSS • JWT • Recharts • Socket.IO • Zod • Swagger**
+Getting Started
+Prerequisites
+Install the following before running the project:
+- Node.js and npm.
+- MongoDB Atlas account or a local MongoDB installation.
+- Git.
+- Visual Studio Code or another code editor.
+1. Clone the repository
+git clone https://github.com/AdityaGawande1/Fixtit.git
+cd Fixtit
+2. Install backend dependencies
+cd server
+npm install
+3. Install frontend dependencies
+Open a second terminal from the project root:
+cd client
+npm install
+Use the package manager and lockfile committed in the repository if they
+differ from these commands.
+Environment Configuration
+Create a server/.env file and configure the values required by the
+backend.
+PORT=5000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>/<database>
+JWT_SECRET=replace_with_a_long_random_secret
+CLIENT_URL=http://localhost:5173
+Optional bootstrap variables should only be added if the current server
+implementation supports them.
+
+Security notes
+- Replace all placeholders with your own values.
+- Use a strong, unique JWT secret.
+- Ensure the MongoDB user has the required database permissions.
+- Never commit .env files, passwords, database connection strings,
+  or API keys.
+- If AI assistance requires a provider key, use the exact environment
+  variable expected by the source code; do not guess its name.
+Run the Application
+Run the backend and frontend in separate terminals.
+
+Terminal 1 --- Backend
+cd server
+npm run dev
+If the dev script is not available, check server/package.json and
+use the configured start script.
+
+Terminal 2 --- Frontend
+cd client
+npm run dev
+Open the local URL printed by Vite. The example configuration uses
+http://localhost:5173 for the frontend and port 5000 for the
+backend. Ensure the frontend API URL and backend CORS origin match.
+Build the frontend
+cd client
+npm run build
+Use each package.json as the source of truth for available scripts.
+API Overview
+The backend is organised into REST-style route groups.
+
+  API area            Responsibility
+  /api/auth         Registration, login, and authentication
+/api/complaints   Complaint operations
+/api/admin        Administrator operations and complaint management
+/api/technician   Technician assigned-work operations
+
+An endpoint examined during development:
+PUT /api/technician/update/:id
+This endpoint is used in the technician complaint-update workflow. Its
+route implementation defines the exact request body, response, and
+access rules.
+
+For the complete and authoritative endpoint list, inspect the route
+files under server/routes/. Request methods, payload schemas, and
+response examples are intentionally not guessed here.
+Data Model Overview
+- User: Stores account identity and role information used by
+  authentication and role-based workflows. Passwords should be stored
+  as hashes, not plain text.
+- Complaint: Represents a maintenance request. The application
+  uses complaint details, category, location, priority, status,
+  submitter, and assigned-technician references. Workflow-related
+  fields may include repair notes, status history, start/completion
+  timestamps, and rating information.
+The Mongoose schema files are the authoritative source for exact field
+names, validation rules, and defaults.
+Security
+The project foundation includes:
+- JWT authentication for protected API routes.
+- Password hashing with bcryptjs.
+- Middleware for authenticated requests.
+- Role checks for administrator and technician operations.
+- Environment variables for sensitive configuration.
+- CORS configuration for the frontend origin.
+Before production deployment, consider adding or reviewing rate
+limiting, security headers, input sanitisation, robust validation,
+centralised logging, monitoring, secure token storage, and
+deployment-specific security controls.
+Testing and Verification
+The following workflows are important to test manually or through
+automated tests.
+  Area                    Test                    Expected result
+  Authentication          Register with valid     Account is created
+details                 
+
+  Authentication          Login with valid        Authenticated response
+credentials             
+
+  Authentication          Login with incorrect    Request is rejected
+password                
+
+  Authorisation           Call a protected route  Access is denied
+without a token         
+
+  Complaints              Submit a valid          Complaint is saved
+complaint               
+
+  Validation              Submit incomplete       Validation error is
+complaint details       returned
+
+  User                    View own complaints     Permitted records are
+returned
+
+  Admin                   Review complaints       Admin can view
+permitted records
+
+  Assignment              Assign a technician     Assignment is updated
+
+  Technician              View assigned work      Assigned records are
+returned
+
+  Technician              Update a complaint      Status or progress is
+updated
+
+  Resolution              Complete a complaint    Completion information
+is recorded where
+implemented
+Rating                  Rate an eligible        Rating is saved
+resolved complaint      according to business
+rules
+Pre-submission checklist
+- [ ] Backend starts without errors.
+- [ ] MongoDB connection succeeds.
+- [ ] Frontend loads.
+- [ ] Registration and login work.
+- [ ] User can submit and view a complaint.
+- [ ] Admin can review and assign work.
+- [ ] Technician can view and update assigned work.
+- [ ] Invalid requests return understandable errors.
+- [ ] No secrets or .env files are committed.
+- [ ] Setup instructions work from a fresh clone.
+Only mark a test as passed after observing the expected result. Record
+unverified behaviour as Not tested.
+Screenshots and Demo
+Add genuine screenshots of the running application to the repository.
+Suggested structure:
+docs/
+└── screenshots/
+    ├── landing-page.png
+    ├── login-page.png
+    ├── user-dashboard.png
+    ├── create-complaint.png
+    ├── admin-dashboard.png
+    └── technician-dashboard.png
+After adding the actual screenshot files, embed them using their
+repository paths, for example:
+![FixIt landing page](docs/screenshots/landing-page.png)
+![User dashboard](docs/screenshots/user-dashboard.png)
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+![Technician dashboard](docs/screenshots/technician-dashboard.png)
+- Live demo: Not currently provided. Add a URL only after
+  deployment and verification.
+- Demo video: Add a public video link if a demonstration is
+  recorded and uploaded.
+Code0 Development Experience
+Code0, the VS Code extension specified for the assessment, was used as
+an AI-assisted development companion to explore the codebase, understand
+frontend/backend relationships, trace workflows, and investigate
+potential issues.
+
+AI suggestions were treated as investigation aids, not proof. Source
+files and observed application behaviour remained the basis for
+verification.
+1. Repository architecture and codebase understanding
+- Task: Understand the project structure, architecture, models,
+  API route groups, and role-based workflows.
+- Code0 contribution: Helped analyse the relationship between
+  frontend pages, backend routes, models, and middleware.
+- Verification: Compared the explanation with the actual project
+  folders and relevant source files.
+- Outcome: Created a clearer map of the application and where
+  features were implemented.
+2. Technician workflow investigation
+- Task: Trace how a technician receives assigned work and updates
+  a complaint.
+- Code0 contribution: Helped follow the flow from the React
+  technician dashboard through the Axios service to the Express route,
+  authentication middleware, and complaint model.
+- Verification: Inspected the referenced component, API service,
+  route, and middleware.
+- Outcome: Improved understanding of the end-to-end workflow and
+  each layer's responsibilities.
+3. Complaint rating and reopening behaviour
+- Task: Investigate whether reopening a resolved and rated
+  complaint clears its rating.
+- Code0 contribution: Helped locate the relevant rating fields,
+  rating endpoint, and administrator status-update logic.
+- Verification: Compared the model and route logic to identify
+  which fields the rating and reopen operations modify.
+- Outcome: Highlighted a possible business-rule issue for further
+  validation. This was an investigation, not a confirmed defect.
+4. API and role-based access investigation
+- Task: Understand how authenticated users, administrators, and
+  technicians interact with protected API operations.
+- Code0 contribution: Helped locate route modules, JWT middleware,
+  role checks, and assignment-related query logic.
+- Verification: Reviewed the middleware and relevant route
+  handlers to understand access conditions.
+- Outcome: Improved understanding of backend access control and
+  helped focus manual checks on role-specific operations.
+5. Development debugging and implementation understanding
+- Task: Investigate setup and runtime issues encountered during
+  development.
+- Code0 contribution: Assisted with targeted questions about
+  project configuration, route/component references, API flow, and
+  runtime behaviour.
+- Verification: Compared suggestions with terminal output,
+  application responses, and source files.
+- Outcome: Used Code0 as a codebase exploration and debugging aid
+  while retaining responsibility for validation.
+Reflection
+Code0 was useful for navigating a multi-folder codebase and tracing
+behaviour across frontend, API, middleware, and database layers. It
+helped locate related files and form an investigation plan. Reviewing
+source code and observing application behaviour remained essential; an
+AI explanation alone was not treated as proof that a feature worked
+correctly.
+Limitations and Future Work
+The following are areas for further verification and improvement, not
+confirmed defects unless reproduced:
+- Add automated unit and API integration tests for critical workflows.
+- Add pagination and advanced filtering for larger complaint lists
+  where needed.
+- Strengthen rate limiting, security headers, and production logging.
+- Improve monitoring and error reporting for database and external
+  AI-provider failures.
+- Verify rating behaviour when a resolved complaint is reopened.
+- Review status-transition rules for consistency across admin and
+  technician actions.
+- Add deployment configuration and a verified live demonstration.
+- Expand accessibility, responsive-layout, and cross-browser testing.
+Author
+Aditya Gawande
+- GitHub: @AdityaGawande1
+- Repository: FixIt
+- Email: adityagawande050@gmail.com
+FixIt --- Report it. Track it. Fix it.
+
+Built to make maintenance management more organised and transparent.
