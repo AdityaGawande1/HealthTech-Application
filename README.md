@@ -5,10 +5,14 @@
 > A full-stack healthcare platform connecting patients, doctors and administrators through dedicated, role-based workspaces.
 
 [![Full Stack](https://img.shields.io/badge/Architecture-Full--Stack-16a34a?style=for-the-badge)](#technology-stack)
+  
 [![Frontend](https://img.shields.io/badge/Frontend-React-149eca?style=for-the-badge&logo=react)](#frontend)
+  
 [![Backend](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-43853d?style=for-the-badge&logo=nodedotjs)](#backend)
+  
 [![Database](https://img.shields.io/badge/Database-SQLite-003b57?style=for-the-badge&logo=sqlite)](#database-and-data-access)
 
+  
 HealthTECH brings doctor discovery, appointment scheduling, patient monitoring, biomarker trends, prescriptions, medical reports and administration into one web application. It provides separate experiences for patients, doctors and administrators, with backend-enforced access controls.
 
 ## Contents
